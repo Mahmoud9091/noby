@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio مصور فوتوغرافي">
+  <title>Mahmoud Photography — Portfolio</title>
+  <style>
+    :root{
+      --bg:#0b0b0b; --card:#141414; --text:#f4f4f4; --muted:#aaa;
+      --accent:#d7b46a; --border:#242424;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial, Tahoma, sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    header{
+      position:fixed;top:0;left:0;width:100%;z-index:20;
+      background:rgba(11,11,11,.78);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.07)
+    }
+    nav{max-width:1180px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:20px;font-weight:800;letter-spacing:2px}
+    .logo span{color:var(--accent)}
+    nav ul{display:flex;gap:28px;list-style:none}
+    nav a{color:#ddd;font-size:14px;transition:.25s}
+    nav a:hover{color:var(--accent)}
+    .hero{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.25)),
+      url("images/hero.jpg") center/cover no-repeat;
+      filter:saturate(.85)}
+    .hero-content{position:relative;z-index:2;width:min(1180px,92%);padding-top:80px}
+    .eyebrow{color:var(--accent);font-size:13px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
+    h1{font-size:clamp(48px,8vw,96px);line-height:.95;max-width:800px}
+    h1 span{color:var(--accent)}
+    .hero p{max-width:560px;color:#ccc;margin:25px 0;font-size:18px}
+    .btn{display:inline-block;background:var(--accent);color:#111;padding:13px 24px;border-radius:3px;font-weight:700;transition:.25s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    section{max-width:1180px;margin:auto;padding:100px 22px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:35px;gap:20px}
+    .section-head h2{font-size:40px}
+    .section-head p{color:var(--muted);max-width:520px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+    .filter{background:transparent;color:#bbb;border:1px solid var(--border);padding:9px 16px;cursor:pointer;border-radius:30px}
+    .filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#111}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .photo{height:420px;overflow:hidden;position:relative;cursor:pointer;background:var(--card)}
+    .photo:nth-child(2),.photo:nth-child(5){height:560px}
+    .photo img{transition:transform .6s ease,filter .4s}
+    .photo:hover img{transform:scale(1.05);filter:brightness(.7)}
+    .caption{position:absolute;bottom:0;right:0;left:0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:.3s}
+    .photo:hover .caption{opacity:1}
+    .caption small{color:var(--accent)}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about-img{height:580px;background:url("images/about.jpg") center/cover}
+    .about h2{font-size:48px;margin-bottom:18px}
+    .about p{color:#bbb;margin-bottom:15px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+    .stat{border-top:1px solid var(--border);padding-top:15px}
+    .stat strong{font-size:30px;display:block;color:var(--accent)}
+    .contact{background:#101010;max-width:none}
+    .contact-inner{max-width:1180px;margin:auto;padding:100px 22px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+    .contact h2{font-size:48px}
+    .contact p{color:#aaa;margin:15px 0 25px}
+    .links{display:flex;gap:12px;flex-wrap:wrap}
+    .links a{border:1px solid var(--border);padding:10px 17px;color:#ddd}
+    .links a:hover{border-color:var(--accent);color:var(--accent)}
+    form{display:grid;gap:13px}
+    input,textarea{width:100%;padding:14px;background:#0b0b0b;border:1px solid var(--border);color:#fff;font:inherit}
+    textarea{min-height:150px;resize:vertical}
+    footer{padding:30px 22px;text-align:center;color:#777;border-top:1px solid var(--border)}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;align-items:center;justify-content:center;padding:25px}
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:95vw;max-height:90vh;width:auto;height:auto}
+    .close{position:absolute;top:18px;left:25px;font-size:35px;color:#fff;cursor:pointer}
+    @media(max-width:800px){
+      nav ul{gap:12px}
+      .gallery{grid-template-columns:1fr 1fr}
+      .photo,.photo:nth-child(2),.photo:nth-child(5){height:330px}
+      .about,.contact-inner{grid-template-columns:1fr;gap:35px}
+      .about-img{height:400px}
+    }
+    @media(max-width:520px){
+      nav ul{display:none}
+      .gallery{grid-template-columns:1fr}
+      .photo,.photo:nth-child(2),.photo:nth-child(5){height:430px}
+      section{padding:75px 17px}
+      .hero-content{padding-top:90px}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="logo" href="#home">MAHMOUD<span>.</span>PHOTO</a>
+    <ul>
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#gallery">الأعمال</a></li>
+      <li><a href="#about">عني</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Photographer / Cairo</div>
+      <h1>أحوّل اللحظات<br>إلى <span>صور.</span></h1>
+      <p>تصوير فوتوغرافي يركز على التفاصيل، الأشخاص، واللحظات التي تستحق أن تفضل في الذاكرة.</p>
+      <a class="btn" href="#gallery">شاهد أعمالي</a>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-head">
+      <div><div class="eyebrow">Selected Work</div><h2>أعمالي</h2></div>
+
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">الكل</button>
+      <button class="filter" data-filter="portrait">Portrait</button>
+      <button class="filter" data-filter="street">Street</button>
+      <button class="filter" data-filter="nature">Nature</button>
+    </div>
+
+    <div class="gallery">
+      <div class="photo" data-category="portrait"><img src="images/photo1.jpg" alt="Portrait"><div class="caption"><small>PORTRAIT</small><h3>Portrait I</h3></div></div>
+      <div class="photo" data-category="street"><img src="images/photo2.jpg" alt="Street photography"><div class="caption"><small>STREET</small><h3>Cairo Streets</h3></div></div>
+      <div class="photo" data-category="nature"><img src="images/photo3.jpg" alt="Nature"><div class="caption"><small>NATURE</small><h3>Golden Hour</h3></div></div>
+      <div class="photo" data-category="portrait"><img src="images/photo4.jpg" alt="Portrait"><div class="caption"><small>PORTRAIT</small><h3>Portrait II</h3></div></div>
+      <div class="photo" data-category="street"><img src="images/photo5.jpg" alt="Street photography"><div class="caption"><small>STREET</small><h3>Urban Life</h3></div></div>
+      <div class="photo" data-category="nature"><img src="images/photo6.jpg" alt="Nature"><div class="caption"><small>NATURE</small><h3>Quiet Places</h3></div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <div class="about-img"></div>
+      <div>
+        <div class="eyebrow">About Me</div>
+        <h2>أنا محمود،<br>مصور فوتوغرافي.</h2>
+        <p>أهتم بالتقاط الصور التي تحكي قصة، سواء كانت صورة شخصية بسيطة أو مشهدًا من الشارع أو لحظة في الطبيعة.</p>
+        <div class="stats">
+          <div class="stat"><strong>50+</strong><span>جلسة تصوير</span></div>
+          <div class="stat"><strong>3+</strong><span>سنوات خبرة</span></div>
+          <div class="stat"><strong>1000+</strong><span>صورة</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="eyebrow">Let's Talk</div>
+        <h2>عندك مشروع؟<br>خلينا نتكلم.</h2>
+        <p>للحجز أو التعاون، تواصل معي من خلال وسائل التواصل الاجتماعي أو البريد الإلكتروني.</p>
+        <div class="links">
+          <a href="https://instagram.com/" target="_blank">Instagram</a>
+          <a href="mailto:your@email.com">Email</a>
+          <a href="https://wa.me/" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('هذه نسخة تجريبية. اربط النموذج بخدمة استقبال رسائل قبل نشر الموقع.');">
+        <input type="text" placeholder="اسمك" required>
+        <input type="email" placeholder="البريد الإلكتروني" required>
+        <textarea placeholder="اكتب رسالتك..." required></textarea>
+        <button class="btn" type="submit">إرسال الرسالة</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Mahmoud Photography — All Rights Reserved.</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="close" id="close">&times;</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  const filters = document.querySelectorAll('.filter');
+  const photos = document.querySelectorAll('.photo');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      photos.forEach(photo => {
+        photo.style.display = (filter === 'all' || photo.dataset.category === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  photos.forEach(photo => {
+    photo.addEventListener('click', () => {
+      lightboxImg.src = photo.querySelector('img').src;
+      lightbox.classList.add('show');
+    });
+  });
+  document.getElementById('close').onclick = () => lightbox.classList.remove('show');
+  lightbox.onclick = e => { if(e.target === lightbox) lightbox.classList.remove('show'); };
+</script>
+</body>
+</html>
